@@ -1,9 +1,11 @@
+
 """NumPy fundamentals for the Cynaris AI/ML internship."""
 
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
+
 
 DATASET_PATH = Path("data") / "winequality-red.csv"
 
@@ -13,20 +15,16 @@ def demonstrate_array_dimensions() -> None:
 
     array_1d = np.array([10, 20, 30, 40])
 
-    array_2d = np.array(
-        [
-            [1, 2, 3],
-            [4, 5, 6],
-        ]
-    )
+    array_2d = np.array([
+        [1, 2, 3],
+        [4, 5, 6],
+    ])
 
-    array_3d = np.array(
-        [
-            [[1, 2], [3, 4]],
-            [[5, 6], [7, 8]],
-            [[9, 10], [11, 12]],
-        ]
-    )
+    array_3d = np.array([
+        [[1, 2], [3, 4]],
+        [[5, 6], [7, 8]],
+        [[9, 10], [11, 12]],
+    ])
 
     arrays = {
         "1D": array_1d,
@@ -62,7 +60,7 @@ def demonstrate_vectorisation() -> None:
 
     numbers = np.array([1, 2, 3, 4, 5])
 
-    squared = numbers**2
+    squared = numbers ** 2
     doubled = numbers * 2
     shifted = numbers + 10
 
@@ -76,19 +74,15 @@ def demonstrate_vectorisation() -> None:
 def demonstrate_matrix_multiplication() -> None:
     """Perform matrix multiplication using NumPy."""
 
-    matrix_a = np.array(
-        [
-            [1, 2],
-            [3, 4],
-        ]
-    )
+    matrix_a = np.array([
+        [1, 2],
+        [3, 4],
+    ])
 
-    matrix_b = np.array(
-        [
-            [5, 6],
-            [7, 8],
-        ]
-    )
+    matrix_b = np.array([
+        [5, 6],
+        [7, 8],
+    ])
 
     result = np.matmul(matrix_a, matrix_b)
 
@@ -102,11 +96,15 @@ def analyse_dataset() -> None:
     """Calculate descriptive statistics using NumPy."""
 
     if not DATASET_PATH.exists():
-        raise FileNotFoundError(f"Dataset not found: {DATASET_PATH}")
+        raise FileNotFoundError(
+            f"Dataset not found: {DATASET_PATH}"
+        )
 
     dataframe = pd.read_csv(DATASET_PATH, sep=";")
 
-    numerical_data = dataframe.select_dtypes(include=np.number)
+    numerical_data = dataframe.select_dtypes(
+        include=np.number
+    )
 
     values = numerical_data.to_numpy(dtype=np.float64)
 
@@ -133,13 +131,11 @@ def analyse_dataset() -> None:
     print(pd.Series(standard_deviations, index=feature_names))
 
     print("\nCorrelation Matrix:")
-    print(
-        pd.DataFrame(
-            correlation_matrix,
-            index=feature_names,
-            columns=feature_names,
-        )
-    )
+    print(pd.DataFrame(
+        correlation_matrix,
+        index=feature_names,
+        columns=feature_names,
+    ))
 
     print("\nAlcohol vs Quality Correlation:")
     alcohol_index = feature_names.get_loc("alcohol")
