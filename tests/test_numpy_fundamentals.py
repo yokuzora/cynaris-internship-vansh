@@ -1,4 +1,3 @@
-
 import numpy as np
 
 from src.numpy_fundamentals import DATASET_PATH
@@ -28,7 +27,7 @@ def test_broadcasting() -> None:
 def test_vectorisation() -> None:
     numbers = np.array([1, 2, 3, 4, 5])
 
-    result = numbers ** 2
+    result = numbers**2
 
     np.testing.assert_array_equal(
         result,

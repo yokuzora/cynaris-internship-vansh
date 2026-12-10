@@ -1,81 +1,129 @@
-
 # Cynaris AI/ML Internship
 
-## Week 1 — NumPy Fundamentals
+## Week 1 — Python for Machine Learning
 
-### Objective
-Explore NumPy arrays, broadcasting, vectorisation,
-matrix multiplication and statistical analysis.
+This repository contains practical implementations of Python data-processing fundamentals as part of the Cynaris AI/ML internship.
 
-### Tech Stack
-- Python
-- NumPy
-- Pandas
-- Pytest
+## Modules
 
-### Dataset
-UCI Wine Quality — Red Wine Dataset
+### 1. NumPy Fundamentals
 
-Source:
-https://archive.ics.uci.edu/dataset/186/wine+quality
+Topics covered:
+- Creating 1D, 2D and 3D arrays
+- Understanding array dimensions and shapes
+- Broadcasting
+- Vectorised operations
+- Matrix multiplication
+- Statistical analysis using mean, standard deviation and correlation
 
-Records: 1,599
-Features: 11
-Target: Quality
+**Dataset:** UCI Wine Quality — Red Wine Dataset
 
-### Project Structure
+Source: https://archive.ics.uci.edu/dataset/186/wine+quality
+
+- Records: 1,599
+- Features: 11
+- Target: Quality
+
+Implementation: `src/numpy_fundamentals.py`
+
+### 2. Pandas for Data Manipulation
+
+Topics covered:
+- Loading and inspecting datasets
+- Data types and identifier preservation
+- Filtering and selecting records
+- GroupBy aggregations
+- Merging DataFrames
+- Pivot tables
+- Exporting data to CSV and Parquet
+
+**Dataset:** Census of India 2011 — Primary Census Abstract
+
+Source: https://censusindia.gov.in/nada/index.php/catalog/6191
+
+The workflow uses district-level population records to demonstrate data manipulation and aggregation.
+
+Implementation: `src/pandas_manipulation.py`
+
+Generated outputs:
+- `data/processed/census_district_summary.csv`
+- `data/processed/census_district_summary.parquet`
+
+## Project Structure
 
 ```text
 .
 ├── app/
 ├── data/
+│   ├── raw/
+│   ├── processed/
+│   └── winequality-red.csv
 ├── docs/
 ├── notebooks/
 ├── results/
 ├── src/
-│   ├── __init__.py
 │   ├── inspect_dataset.py
-│   └── numpy_fundamentals.py
+│   ├── numpy_fundamentals.py
+│   └── pandas_manipulation.py
 ├── tests/
-│   └── test_numpy_fundamentals.py
+│   ├── test_numpy_fundamentals.py
+│   └── test_pandas_manipulation.py
 ├── .gitignore
 ├── requirements.txt
+├── requirements-dev.txt
 └── README.md
 ```
 
-### Execution
+## Setup
 
-Activate the virtual environment:
+Create and activate a virtual environment:
 
 ```powershell
+python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 ```
 
 Install dependencies:
 
 ```powershell
-pip install -r requirements.txt
+python -m pip install -r requirements-dev.txt
 ```
 
-Run the implementation:
+## Execution
+
+Run NumPy implementation:
 
 ```powershell
 python src/numpy_fundamentals.py
 ```
 
-Run tests:
+Run Pandas implementation:
+
+```powershell
+python src/pandas_manipulation.py
+```
+
+Run dataset inspection:
+
+```powershell
+python src/inspect_dataset.py
+```
+
+## Testing
+
+Run the complete test suite:
 
 ```powershell
 python -m pytest tests/ -v
 ```
 
-### Concepts Covered
-1. Array dimensions and shapes
-2. Broadcasting
-3. Vectorised operations
-4. Matrix multiplication
-5. Mean and standard deviation
-6. Pearson correlation
+Check code formatting:
 
-### Current Status
-Week 1, Day 1 — NumPy Fundamentals.
+```powershell
+python -m black --check src/ tests/
+```
+
+## Current Status
+
+- Week 1, Day 1: NumPy Fundamentals
+- Pandas for Data Manipulation: Implementation and tests completed; documentation and final review in progress.
