@@ -157,3 +157,60 @@ python -m pytest tests/ -v
 ```
 
 The preprocessing pipeline fits transformations only on training data to prevent data leakage.
+## Summary
+Completed the Week 1 AI/ML data processing and cleaning tasks.
+
+## Work completed
+- Implemented NumPy array operations, broadcasting and vectorisation.
+- Implemented Pandas data manipulation using the Census 2011 dataset.
+- Added Wine Quality dataset inspection.
+- Implemented duplicate removal, invalid-value handling and feature preprocessing using Scikit-learn.
+- Added automated tests for data cleaning and preprocessing.
+- Updated project dependencies and documentation.
+
+## Validation
+- 20 automated tests passed.
+- Black formatting check passed.
+- Dependency check passed.
+
+## How to test
+```bash
+python src/inspect_dataset.py
+python src/data_cleaning.py
+python -m pytest tests/ -v
+```
+
+## Notes
+Preprocessing uses a Scikit-learn pipeline with median imputation and standardisation. Transformations are fitted on training data only to prevent data leakage.
+
+@'
+
+## Exploratory Data Analysis (EDA)
+
+The Wine Quality dataset is analysed using Pandas, NumPy, Matplotlib and Seaborn.
+
+### Analysis performed
+
+1. Dataset inspection using `describe()`, `info()` and `isnull().sum()`.
+2. Distribution plots for all numeric columns.
+3. Pearson correlation heatmap.
+4. Quality score frequency analysis.
+5. Five data-driven observations and an EDA narrative.
+
+### Generated visualisations
+
+- `results/eda/numeric_distributions.png`
+- `results/eda/correlation_heatmap.png`
+- `results/eda/quality_counts.png`
+
+### EDA report
+
+See `docs/eda_report.md` for the findings, interpretation and recommendations.
+
+### Run
+
+```bash
+python src/eda.py
+
+```powershell
+python -m pytest tests/ -v
