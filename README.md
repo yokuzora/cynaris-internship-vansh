@@ -127,3 +127,33 @@ python -m black --check src/ tests/
 
 - Week 1, Day 1: NumPy Fundamentals
 - Pandas for Data Manipulation: Implementation and tests completed; documentation and final review in progress.
+
+
+## Data Loading, Cleaning and Inspection
+
+The wine quality workflow uses NumPy, Pandas and Scikit-learn.
+
+### Workflow
+1. Load the UCI Wine Quality dataset.
+2. Inspect dimensions, data types, missing values, duplicates and infinite values.
+3. Remove invalid target records and duplicate rows.
+4. Replace infinite feature values with missing values.
+5. Split data into training and testing sets.
+6. Impute missing features using median imputation.
+7. Standardize features using StandardScaler.
+8. Export the cleaned dataset.
+
+### Run
+
+```bash
+python src/inspect_dataset.py
+python src/data_cleaning.py
+```
+
+### Test
+
+```bash
+python -m pytest tests/ -v
+```
+
+The preprocessing pipeline fits transformations only on training data to prevent data leakage.
