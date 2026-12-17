@@ -204,3 +204,136 @@ Each plot compares the original training distribution with the distributions pro
 
 Observed results:
 
+
+### 4.4 Normalizer
+
+Normalizer scales individual samples (rows) to unit norm rather than scaling each feature independently.
+
+The implementation uses the default L2 norm:
+
+\[
+x' = \frac{x}{\|x\|_2}
+\]
+
+**Characteristics**
+- Normalizes each sample independently.
+- Each non-zero sample has an L2 norm of 1.
+- Does not use feature means or standard deviations.
+- Useful when the direction of feature vectors matters, such as in text classification and similarity-based applications.
+- Can make individual feature values difficult to interpret in their original units.
+
+
+---
+
+## 5. Feature Selection — Classification and RFE
+
+The second assignment explored statistical feature selection methods and model-based feature elimination.
+
+The Wine Quality Red dataset was used, with `quality` treated as a classification target.
+
+The dataset was split into training and testing sets using an 80:20 ratio and `random_state=42`. Feature selection methods were fitted using training data.
+
+### 5.1 SelectKBest with f_classif
+
+`f_classif` uses the ANOVA F-test to evaluate the relationship between each input feature and the target classes.
+
+It compares variation between classes with variation within classes.
+
+The five highest-ranked features were:
+
+| Rank | Feature |
+|---:|---|
+| 1 | alcohol |
+| 2 | volatile acidity |
+| 3 | total sulfur dioxide |
+| 4 | sulphates |
+| 5 | citric acid |
+
+### 5.2 SelectKBest with chi2
+
+The Chi-squared statistical test evaluates the association between non-negative feature values and target classes.
+
+The five highest-ranked features were:
+
+| Rank | Feature |
+|---:|---|
+| 1 | alcohol |
+| 2 | volatile acidity |
+| 3 | total sulfur dioxide |
+| 4 | citric acid |
+| 5 | free sulfur dioxide |
+
+The implementation validates that input features are non-negative before applying chi2.
+
+### 5.3 Comparison of f_classif and chi2
+
+The two methods produced different feature rankings.
+
+| Feature | f_classif rank | chi2 rank |
+|---|---:|---:|
+| alcohol | 1 | 3 |
+| volatile acidity | 2 | 4 |
+| total sulfur dioxide | 3 | 1 |
+| sulphates | 4 | 8 |
+| citric acid | 5 | 5 |
+| free sulfur dioxide | 9 | 2 |
+
+**Interpretation**
+
+- `f_classif` evaluates differences in feature distributions across target classes using an F-statistic.
+- `chi2` evaluates statistical association using observed and expected feature values.
+- Chi-squared scores are sensitive to feature magnitudes. This is particularly important when applying chi2 to continuous measurements rather than count-based features.
+- Consequently, the two methods can rank the same features differently.
+
+### 5.4 Recursive Feature Elimination (RFE)
+
+RFE was implemented using LogisticRegression as its estimator.
+
+The procedure:
+1. StandardScaler was fitted on the training features.
+2. LogisticRegression was used to estimate feature importance.
+3. RFE iteratively eliminated the least important feature.
+4. The process continued until five features remained.
+
+**Selected features**
+
+| Feature | RFE ranking |
+|---|---:|
+| volatile acidity | 1 |
+| chlorides | 1 |
+| total sulfur dioxide | 1 |
+| sulphates | 1 |
+| alcohol | 1 |
+
+**Eliminated features**
+
+| Feature | RFE ranking |
+|---|---:|
+| density | 2 |
+| pH | 3 |
+| fixed acidity | 4 |
+| free sulfur dioxide | 5 |
+| residual sugar | 6 |
+| citric acid | 7 |
+
+A ranking of 1 indicates a selected feature. Higher ranking values indicate eliminated features. The largest ranking corresponds to the earliest elimination.
+
+### 5.5 Experimental Evidence
+
+The following outputs were generated:
+
+- `feature_selection_comparison.csv` — statistical scores, p-values, rankings, and selection results.
+- `rfe_feature_rankings.csv` — selected features and RFE rankings.
+- `feature_selection_comparison.png` — visual comparison of f_classif and chi2 rankings.
+
+Output directory:
+
+`results/feature_scaling_selection/`
+
+### 5.6 Key Observations
+
+1. Feature selection results depend on the statistical method or estimator used.
+2. Features with strong statistical association are not necessarily the same features selected by a model-based elimination process.
+3. RFE considers feature importance within the context of its estimator.
+4. Scaling is important for coefficient-based models such as LogisticRegression.
+5. Feature selection should be performed using training data to avoid information leakage from the test set.
