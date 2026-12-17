@@ -33,7 +33,12 @@ def test_all_scalers_are_applied():
 
     results = apply_scaling(X_train, X_test)
 
-    assert set(results.keys()) == {"standard", "minmax", "robust"}
+    assert set(results.keys()) == {
+        "standard",
+        "minmax",
+        "robust",
+        "normalizer",
+    }
 
 
 def test_scaled_data_has_correct_shape():
@@ -78,3 +83,16 @@ def test_minmax_scaler_training_range():
 
     assert np.allclose(scaled.min().values, 0)
     assert np.allclose(scaled.max().values, 1)
+
+
+def test_normalizer_produces_unit_norm_rows():
+    X, y = load_features()
+    X_train, X_test, _, _ = split_features(X, y)
+
+    results = apply_scaling(X_train, X_test)
+
+    normalized = results["normalizer"]["X_train"]
+
+    row_norms = np.linalg.norm(normalized.to_numpy(), axis=1)
+
+    assert np.allclose(row_norms, 1.0)

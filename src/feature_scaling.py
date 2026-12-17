@@ -11,6 +11,7 @@ import pandas as pd
 from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import (
     MinMaxScaler,
+    Normalizer,
     RobustScaler,
     StandardScaler,
 )
@@ -23,6 +24,7 @@ SCALERS = {
     "standard": StandardScaler,
     "minmax": MinMaxScaler,
     "robust": RobustScaler,
+    "normalizer": Normalizer,
 }
 
 
@@ -85,14 +87,13 @@ def plot_scaling_comparison(X_train, results):
     ]
 
     for feature in selected_features:
-        fig, axes = plt.subplots(1, 4, figsize=(18, 4))
-
+        fig, axes = plt.subplots(1, 5, figsize=(22, 4))
         X_train[feature].hist(ax=axes[0], bins=25)
         axes[0].set_title("Original")
 
         for axis, scaler_name in zip(
             axes[1:],
-            ["standard", "minmax", "robust"],
+            ["standard", "minmax", "robust", "normalizer"],
         ):
             results[scaler_name]["X_train"][feature].hist(
                 ax=axis,
