@@ -1,0 +1,38 @@
+﻿
+Original dataset:
+        city   education   device purchased
+0  Bengaluru  Bachelor's   Mobile       Yes
+1    Chennai    Master's  Desktop        No
+2      Delhi      School   Tablet       Yes
+3     Mumbai         PhD   Mobile       Yes
+4  Bengaluru    Master's   Tablet        No
+5    Chennai  Bachelor's  Desktop        No
+
+Label encoded target:
+0    1
+1    0
+2    1
+3    1
+4    0
+5    0
+Name: purchased_encoded, dtype: int64
+
+One-hot encoded nominal features:
+   city_Bengaluru  city_Chennai  ...  device_Mobile  device_Tablet
+0             1.0           0.0  ...            1.0            0.0
+1             0.0           1.0  ...            0.0            0.0
+2             0.0           0.0  ...            0.0            1.0
+3             0.0           0.0  ...            1.0            0.0
+4             1.0           0.0  ...            0.0            1.0
+5             0.0           1.0  ...            0.0            0.0
+
+[6 rows x 7 columns]
+
+Ordinal encoded education:
+   education_encoded
+0                  1
+1                  2
+2                  0
+3                  3
+4                  2
+5                  1

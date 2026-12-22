@@ -1,0 +1,12 @@
+feature,selected,ranking
+volatile acidity,True,1
+chlorides,True,1
+total sulfur dioxide,True,1
+sulphates,True,1
+alcohol,True,1
+density,False,2
+pH,False,3
+fixed acidity,False,4
+free sulfur dioxide,False,5
+residual sugar,False,6
+citric acid,False,7

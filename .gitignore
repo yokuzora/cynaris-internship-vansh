@@ -1,4 +1,4 @@
-# Python
+﻿# Python
 __pycache__/
 *.py[cod]
 
@@ -10,9 +10,13 @@ venv/
 .env
 .env.*
 
-# ML experiment outputs
+# MLflow generated files
 mlruns/
 mlartifacts/
+/mlflow.db
+/mlflow.db-shm
+/mlflow.db-wal
+/results/week1_mlflow/
 
 # Jupyter
 .ipynb_checkpoints/
@@ -21,3 +25,9 @@ mlartifacts/
 .vscode/
 .DS_Store
 Thumbs.db
+
+# Generated preprocessing artifacts
+/data/cleaned_dataset.csv
+/data/processed/prepared_data.joblib
+/models/*.joblib
+/models/*.pkl
