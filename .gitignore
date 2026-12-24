@@ -31,3 +31,6 @@ Thumbs.db
 /data/processed/prepared_data.joblib
 /models/*.joblib
 /models/*.pkl
+
+# Track the selected production model
+!/models/best_model.pkl
