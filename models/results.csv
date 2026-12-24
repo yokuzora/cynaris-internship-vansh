@@ -1,3 +1,5 @@
 model_name,metric_name,score,date
 LogisticRegression_Baseline,accuracy,0.44485294117647056,2026-12-24
 LogisticRegression_Baseline,balanced_accuracy,0.27030008431071917,2026-12-24
+RandomForestClassifier,accuracy,0.5551470588235294,2026-12-24
+RandomForestClassifier,balanced_accuracy,0.3094541125076091,2026-12-24
