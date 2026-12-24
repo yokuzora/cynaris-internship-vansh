@@ -1,0 +1,94 @@
+|--- sulphates <= -0.152
+|   |--- volatile acidity <= 1.214
+|   |   |--- free sulfur dioxide <= -0.002
+|   |   |   |--- density <= 1.041
+|   |   |   |   |--- volatile acidity <= -0.815
+|   |   |   |   |   |--- class: 7
+|   |   |   |   |--- volatile acidity >  -0.815
+|   |   |   |   |   |--- class: 4
+|   |   |   |--- density >  1.041
+|   |   |   |   |--- alcohol <= -0.952
+|   |   |   |   |   |--- class: 3
+|   |   |   |   |--- alcohol >  -0.952
+|   |   |   |   |   |--- class: 5
+|   |   |--- free sulfur dioxide >  -0.002
+|   |   |   |--- alcohol <= -0.481
+|   |   |   |   |--- chlorides <= -0.164
+|   |   |   |   |   |--- class: 5
+|   |   |   |   |--- chlorides >  -0.164
+|   |   |   |   |   |--- class: 5
+|   |   |   |--- alcohol >  -0.481
+|   |   |   |   |--- chlorides <= -0.637
+|   |   |   |   |   |--- class: 7
+|   |   |   |   |--- chlorides >  -0.637
+|   |   |   |   |   |--- class: 6
+|   |--- volatile acidity >  1.214
+|   |   |--- total sulfur dioxide <= 0.075
+|   |   |   |--- alcohol <= 0.528
+|   |   |   |   |--- residual sugar <= -0.138
+|   |   |   |   |   |--- class: 3
+|   |   |   |   |--- residual sugar >  -0.138
+|   |   |   |   |   |--- class: 3
+|   |   |   |--- alcohol >  0.528
+|   |   |   |   |--- alcohol <= 0.918
+|   |   |   |   |   |--- class: 4
+|   |   |   |   |--- alcohol >  0.918
+|   |   |   |   |   |--- class: 7
+|   |   |--- total sulfur dioxide >  0.075
+|   |   |   |--- total sulfur dioxide <= 1.112
+|   |   |   |   |--- pH <= -0.644
+|   |   |   |   |   |--- class: 5
+|   |   |   |   |--- pH >  -0.644
+|   |   |   |   |   |--- class: 4
+|   |   |   |--- total sulfur dioxide >  1.112
+|   |   |   |   |--- residual sugar <= 0.161
+|   |   |   |   |   |--- class: 5
+|   |   |   |   |--- residual sugar >  0.161
+|   |   |   |   |   |--- class: 6
+|--- sulphates >  -0.152
+|   |--- alcohol <= 0.783
+|   |   |--- alcohol <= -0.584
+|   |   |   |--- free sulfur dioxide <= 0.283
+|   |   |   |   |--- density <= 0.276
+|   |   |   |   |   |--- class: 5
+|   |   |   |   |--- density >  0.276
+|   |   |   |   |   |--- class: 6
+|   |   |   |--- free sulfur dioxide >  0.283
+|   |   |   |   |--- sulphates <= 2.466
+|   |   |   |   |   |--- class: 5
+|   |   |   |   |--- sulphates >  2.466
+|   |   |   |   |   |--- class: 4
+|   |   |--- alcohol >  -0.584
+|   |   |   |--- volatile acidity <= -0.669
+|   |   |   |   |--- free_so2_ratio <= -0.719
+|   |   |   |   |   |--- class: 8
+|   |   |   |   |--- free_so2_ratio >  -0.719
+|   |   |   |   |   |--- class: 7
+|   |   |   |--- volatile acidity >  -0.669
+|   |   |   |   |--- chlorides <= 0.272
+|   |   |   |   |   |--- class: 6
+|   |   |   |   |--- chlorides >  0.272
+|   |   |   |   |   |--- class: 4
+|   |--- alcohol >  0.783
+|   |   |--- chlorides <= -0.049
+|   |   |   |--- citric acid <= -1.241
+|   |   |   |   |--- alcohol <= 0.929
+|   |   |   |   |   |--- class: 6
+|   |   |   |   |--- alcohol >  0.929
+|   |   |   |   |   |--- class: 7
+|   |   |   |--- citric acid >  -1.241
+|   |   |   |   |--- volatile acidity <= -1.034
+|   |   |   |   |   |--- class: 7
+|   |   |   |   |--- volatile acidity >  -1.034
+|   |   |   |   |   |--- class: 8
+|   |   |--- chlorides >  -0.049
+|   |   |   |--- alcohol <= 1.693
+|   |   |   |   |--- residual sugar <= -0.214
+|   |   |   |   |   |--- class: 6
+|   |   |   |   |--- residual sugar >  -0.214
+|   |   |   |   |   |--- class: 7
+|   |   |   |--- alcohol >  1.693
+|   |   |   |   |--- total sulfur dioxide <= -0.745
+|   |   |   |   |   |--- class: 8
+|   |   |   |   |--- total sulfur dioxide >  -0.745
+|   |   |   |   |   |--- class: 6
